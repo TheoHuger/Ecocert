@@ -37,7 +37,7 @@ class AjoutCertificatController extends BaseController {
             'accessible_en_ligne' => $post->getPost('en_ligne') ? 1 : 0,
         ]);
         if ($id) {
-            return redirect()->to('ajoutCertificat')->with('succes', 'Certificat enregistré (n° ' . $id . ')');
+            return redirect()->to('ajoutProduit/'. $id )->with('succes', 'Certificat enregistré (n° ' . $id . ')');;
         }
         return redirect()->back()->with('erreur', 'Échec de l\'enregistrement');
     }
