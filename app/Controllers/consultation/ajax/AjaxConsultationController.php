@@ -15,6 +15,6 @@ class AjaxConsultationController extends Controller{
         $departement = $this->request->getPost('departement');
         $ville = $this->request->getPost('ville');
         
-        $resultat = $m_client->getClient($nom, $pays, $departement, $ville);
+        $resultats = $m_client->getClient($nom, $pays, $departement, $ville);
         return $this->response->setJSON($resultats);    }
 }

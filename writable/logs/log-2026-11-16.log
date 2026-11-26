@@ -1,0 +1,306 @@
+ERROR - 2026-11-16 08:08:27 --> [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nom de colonne non valide : 'pays'. SQLSTATE: 42S22, code: 207
+[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nom de colonne non valide : 'id'. SQLSTATE: 42S22, code: 207
+in SYSTEMPATH\Database\BaseConnection.php on line 908.
+ 1 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT "client"."id", "client"."nom_commercial", "ville"."nom_ville", "ville"."code_postal"
+FROM "bd_certificats"."dbo"."client"
+LEFT JOIN "bd_certificats"."dbo"."ville" ON "ville"."id" = "client"."id_ville"
+LEFT JOIN "bd_certificats"."dbo"."departement" ON "departement"."code_departement" = "ville"."code_departement"
+LEFT JOIN "bd_certificats"."dbo"."pays" ON "pays"."id" = "ville"."pays"
+WHERE "client"."nom_commercial" LIKE \'%Huger%\' ESCAPE \'!\'
+AND "pays"."id" = \'Tokelau\'
+AND "departement"."code_departement" = \'Hors France\'
+AND  "ville"."nom_ville" LIKE \'%aa%\' ESCAPE \'!\'')
+ 2 SYSTEMPATH\Database\SQLSRV\Builder.php(658): CodeIgniter\Database\BaseConnection->query('SELECT "client"."id", "client"."nom_commercial", "ville"."nom_ville", "ville"."code_postal"
+FROM "bd_certificats"."dbo"."client"
+LEFT JOIN "bd_certificats"."dbo"."ville" ON "ville"."id" = "client"."id_ville"
+LEFT JOIN "bd_certificats"."dbo"."departement" ON "departement"."code_departement" = "ville"."code_departement"
+LEFT JOIN "bd_certificats"."dbo"."pays" ON "pays"."id" = "ville"."pays"
+WHERE "client"."nom_commercial" LIKE :client.nom_commercial: ESCAPE \'!\'
+AND "pays"."id" = :pays.id:
+AND "departement"."code_departement" = :departement.code_departement:
+AND  "ville"."nom_ville" LIKE :ville.nom_ville: ESCAPE \'!\'', [...], false)
+ 3 APPPATH\Models\consultation\ConsultationModelClient.php(34): CodeIgniter\Database\SQLSRV\Builder->get()
+ 4 APPPATH\Controllers\consultation\ajax\AjaxConsultationController.php(18): App\Models\consultation\ConsultationModelClient->getClient('Huger', 'Tokelau', 'Hors France', 'aa')
+ 5 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\consultation\ajax\AjaxConsultationController->resultatRecherche()
+ 6 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\consultation\ajax\AjaxConsultationController))
+ 7 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-11-16 08:08:27 --> CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nom de colonne non valide : 'pays'. SQLSTATE: 42S22, code: 207
+[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nom de colonne non valide : 'id'. SQLSTATE: 42S22, code: 207
+[Method: POST, Route: resultatRechercheClient]
+in SYSTEMPATH\Database\BaseConnection.php on line 863.
+ 1 SYSTEMPATH\Database\SQLSRV\Builder.php(658): CodeIgniter\Database\BaseConnection->query('SELECT "client"."id", "client"."nom_commercial", "ville"."nom_ville", "ville"."code_postal"
+FROM "bd_certificats"."dbo"."client"
+LEFT JOIN "bd_certificats"."dbo"."ville" ON "ville"."id" = "client"."id_ville"
+LEFT JOIN "bd_certificats"."dbo"."departement" ON "departement"."code_departement" = "ville"."code_departement"
+LEFT JOIN "bd_certificats"."dbo"."pays" ON "pays"."id" = "ville"."pays"
+WHERE "client"."nom_commercial" LIKE :client.nom_commercial: ESCAPE \'!\'
+AND "pays"."id" = :pays.id:
+AND "departement"."code_departement" = :departement.code_departement:
+AND  "ville"."nom_ville" LIKE :ville.nom_ville: ESCAPE \'!\'', [...], false)
+ 2 APPPATH\Models\consultation\ConsultationModelClient.php(34): CodeIgniter\Database\SQLSRV\Builder->get()
+ 3 APPPATH\Controllers\consultation\ajax\AjaxConsultationController.php(18): App\Models\consultation\ConsultationModelClient->getClient('Huger', 'Tokelau', 'Hors France', 'aa')
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\consultation\ajax\AjaxConsultationController->resultatRecherche()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\consultation\ajax\AjaxConsultationController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-11-16 08:08:27 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nom de colonne non valide : 'pays'. SQLSTATE: 42S22, code: 207
+[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nom de colonne non valide : 'id'. SQLSTATE: 42S22, code: 207
+in SYSTEMPATH\Database\SQLSRV\Connection.php on line 533.
+ 1 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\SQLSRV\Connection->execute('SELECT "client"."id", "client"."nom_commercial", "ville"."nom_ville", "ville"."code_postal"
+FROM "bd_certificats"."dbo"."client"
+LEFT JOIN "bd_certificats"."dbo"."ville" ON "ville"."id" = "client"."id_ville"
+LEFT JOIN "bd_certificats"."dbo"."departement" ON "departement"."code_departement" = "ville"."code_departement"
+LEFT JOIN "bd_certificats"."dbo"."pays" ON "pays"."id" = "ville"."pays"
+WHERE "client"."nom_commercial" LIKE \'%Huger%\' ESCAPE \'!\'
+AND "pays"."id" = \'Tokelau\'
+AND "departement"."code_departement" = \'Hors France\'
+AND  "ville"."nom_ville" LIKE \'%aa%\' ESCAPE \'!\'')
+ 2 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT "client"."id", "client"."nom_commercial", "ville"."nom_ville", "ville"."code_postal"
+FROM "bd_certificats"."dbo"."client"
+LEFT JOIN "bd_certificats"."dbo"."ville" ON "ville"."id" = "client"."id_ville"
+LEFT JOIN "bd_certificats"."dbo"."departement" ON "departement"."code_departement" = "ville"."code_departement"
+LEFT JOIN "bd_certificats"."dbo"."pays" ON "pays"."id" = "ville"."pays"
+WHERE "client"."nom_commercial" LIKE \'%Huger%\' ESCAPE \'!\'
+AND "pays"."id" = \'Tokelau\'
+AND "departement"."code_departement" = \'Hors France\'
+AND  "ville"."nom_ville" LIKE \'%aa%\' ESCAPE \'!\'')
+ 3 SYSTEMPATH\Database\SQLSRV\Builder.php(658): CodeIgniter\Database\BaseConnection->query('SELECT "client"."id", "client"."nom_commercial", "ville"."nom_ville", "ville"."code_postal"
+FROM "bd_certificats"."dbo"."client"
+LEFT JOIN "bd_certificats"."dbo"."ville" ON "ville"."id" = "client"."id_ville"
+LEFT JOIN "bd_certificats"."dbo"."departement" ON "departement"."code_departement" = "ville"."code_departement"
+LEFT JOIN "bd_certificats"."dbo"."pays" ON "pays"."id" = "ville"."pays"
+WHERE "client"."nom_commercial" LIKE :client.nom_commercial: ESCAPE \'!\'
+AND "pays"."id" = :pays.id:
+AND "departement"."code_departement" = :departement.code_departement:
+AND  "ville"."nom_ville" LIKE :ville.nom_ville: ESCAPE \'!\'', [...], false)
+ 4 APPPATH\Models\consultation\ConsultationModelClient.php(34): CodeIgniter\Database\SQLSRV\Builder->get()
+ 5 APPPATH\Controllers\consultation\ajax\AjaxConsultationController.php(18): App\Models\consultation\ConsultationModelClient->getClient('Huger', 'Tokelau', 'Hors France', 'aa')
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\consultation\ajax\AjaxConsultationController->resultatRecherche()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\consultation\ajax\AjaxConsultationController))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-11-16 08:08:30 --> [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nom de colonne non valide : 'pays'. SQLSTATE: 42S22, code: 207
+[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nom de colonne non valide : 'id'. SQLSTATE: 42S22, code: 207
+in SYSTEMPATH\Database\BaseConnection.php on line 908.
+ 1 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT "client"."id", "client"."nom_commercial", "ville"."nom_ville", "ville"."code_postal"
+FROM "bd_certificats"."dbo"."client"
+LEFT JOIN "bd_certificats"."dbo"."ville" ON "ville"."id" = "client"."id_ville"
+LEFT JOIN "bd_certificats"."dbo"."departement" ON "departement"."code_departement" = "ville"."code_departement"
+LEFT JOIN "bd_certificats"."dbo"."pays" ON "pays"."id" = "ville"."pays"
+WHERE "client"."nom_commercial" LIKE \'%Huger%\' ESCAPE \'!\'
+AND "pays"."id" = \'Tokelau\'
+AND "departement"."code_departement" = \'Hors France\'
+AND  "ville"."nom_ville" LIKE \'%aa%\' ESCAPE \'!\'')
+ 2 SYSTEMPATH\Database\SQLSRV\Builder.php(658): CodeIgniter\Database\BaseConnection->query('SELECT "client"."id", "client"."nom_commercial", "ville"."nom_ville", "ville"."code_postal"
+FROM "bd_certificats"."dbo"."client"
+LEFT JOIN "bd_certificats"."dbo"."ville" ON "ville"."id" = "client"."id_ville"
+LEFT JOIN "bd_certificats"."dbo"."departement" ON "departement"."code_departement" = "ville"."code_departement"
+LEFT JOIN "bd_certificats"."dbo"."pays" ON "pays"."id" = "ville"."pays"
+WHERE "client"."nom_commercial" LIKE :client.nom_commercial: ESCAPE \'!\'
+AND "pays"."id" = :pays.id:
+AND "departement"."code_departement" = :departement.code_departement:
+AND  "ville"."nom_ville" LIKE :ville.nom_ville: ESCAPE \'!\'', [...], false)
+ 3 APPPATH\Models\consultation\ConsultationModelClient.php(34): CodeIgniter\Database\SQLSRV\Builder->get()
+ 4 APPPATH\Controllers\consultation\ajax\AjaxConsultationController.php(18): App\Models\consultation\ConsultationModelClient->getClient('Huger', 'Tokelau', 'Hors France', 'aa')
+ 5 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\consultation\ajax\AjaxConsultationController->resultatRecherche()
+ 6 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\consultation\ajax\AjaxConsultationController))
+ 7 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-11-16 08:08:30 --> CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nom de colonne non valide : 'pays'. SQLSTATE: 42S22, code: 207
+[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nom de colonne non valide : 'id'. SQLSTATE: 42S22, code: 207
+[Method: POST, Route: resultatRechercheClient]
+in SYSTEMPATH\Database\BaseConnection.php on line 863.
+ 1 SYSTEMPATH\Database\SQLSRV\Builder.php(658): CodeIgniter\Database\BaseConnection->query('SELECT "client"."id", "client"."nom_commercial", "ville"."nom_ville", "ville"."code_postal"
+FROM "bd_certificats"."dbo"."client"
+LEFT JOIN "bd_certificats"."dbo"."ville" ON "ville"."id" = "client"."id_ville"
+LEFT JOIN "bd_certificats"."dbo"."departement" ON "departement"."code_departement" = "ville"."code_departement"
+LEFT JOIN "bd_certificats"."dbo"."pays" ON "pays"."id" = "ville"."pays"
+WHERE "client"."nom_commercial" LIKE :client.nom_commercial: ESCAPE \'!\'
+AND "pays"."id" = :pays.id:
+AND "departement"."code_departement" = :departement.code_departement:
+AND  "ville"."nom_ville" LIKE :ville.nom_ville: ESCAPE \'!\'', [...], false)
+ 2 APPPATH\Models\consultation\ConsultationModelClient.php(34): CodeIgniter\Database\SQLSRV\Builder->get()
+ 3 APPPATH\Controllers\consultation\ajax\AjaxConsultationController.php(18): App\Models\consultation\ConsultationModelClient->getClient('Huger', 'Tokelau', 'Hors France', 'aa')
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\consultation\ajax\AjaxConsultationController->resultatRecherche()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\consultation\ajax\AjaxConsultationController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-11-16 08:08:30 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nom de colonne non valide : 'pays'. SQLSTATE: 42S22, code: 207
+[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nom de colonne non valide : 'id'. SQLSTATE: 42S22, code: 207
+in SYSTEMPATH\Database\SQLSRV\Connection.php on line 533.
+ 1 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\SQLSRV\Connection->execute('SELECT "client"."id", "client"."nom_commercial", "ville"."nom_ville", "ville"."code_postal"
+FROM "bd_certificats"."dbo"."client"
+LEFT JOIN "bd_certificats"."dbo"."ville" ON "ville"."id" = "client"."id_ville"
+LEFT JOIN "bd_certificats"."dbo"."departement" ON "departement"."code_departement" = "ville"."code_departement"
+LEFT JOIN "bd_certificats"."dbo"."pays" ON "pays"."id" = "ville"."pays"
+WHERE "client"."nom_commercial" LIKE \'%Huger%\' ESCAPE \'!\'
+AND "pays"."id" = \'Tokelau\'
+AND "departement"."code_departement" = \'Hors France\'
+AND  "ville"."nom_ville" LIKE \'%aa%\' ESCAPE \'!\'')
+ 2 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT "client"."id", "client"."nom_commercial", "ville"."nom_ville", "ville"."code_postal"
+FROM "bd_certificats"."dbo"."client"
+LEFT JOIN "bd_certificats"."dbo"."ville" ON "ville"."id" = "client"."id_ville"
+LEFT JOIN "bd_certificats"."dbo"."departement" ON "departement"."code_departement" = "ville"."code_departement"
+LEFT JOIN "bd_certificats"."dbo"."pays" ON "pays"."id" = "ville"."pays"
+WHERE "client"."nom_commercial" LIKE \'%Huger%\' ESCAPE \'!\'
+AND "pays"."id" = \'Tokelau\'
+AND "departement"."code_departement" = \'Hors France\'
+AND  "ville"."nom_ville" LIKE \'%aa%\' ESCAPE \'!\'')
+ 3 SYSTEMPATH\Database\SQLSRV\Builder.php(658): CodeIgniter\Database\BaseConnection->query('SELECT "client"."id", "client"."nom_commercial", "ville"."nom_ville", "ville"."code_postal"
+FROM "bd_certificats"."dbo"."client"
+LEFT JOIN "bd_certificats"."dbo"."ville" ON "ville"."id" = "client"."id_ville"
+LEFT JOIN "bd_certificats"."dbo"."departement" ON "departement"."code_departement" = "ville"."code_departement"
+LEFT JOIN "bd_certificats"."dbo"."pays" ON "pays"."id" = "ville"."pays"
+WHERE "client"."nom_commercial" LIKE :client.nom_commercial: ESCAPE \'!\'
+AND "pays"."id" = :pays.id:
+AND "departement"."code_departement" = :departement.code_departement:
+AND  "ville"."nom_ville" LIKE :ville.nom_ville: ESCAPE \'!\'', [...], false)
+ 4 APPPATH\Models\consultation\ConsultationModelClient.php(34): CodeIgniter\Database\SQLSRV\Builder->get()
+ 5 APPPATH\Controllers\consultation\ajax\AjaxConsultationController.php(18): App\Models\consultation\ConsultationModelClient->getClient('Huger', 'Tokelau', 'Hors France', 'aa')
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\consultation\ajax\AjaxConsultationController->resultatRecherche()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\consultation\ajax\AjaxConsultationController))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-11-16 08:08:33 --> [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nom de colonne non valide : 'pays'. SQLSTATE: 42S22, code: 207
+[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nom de colonne non valide : 'id'. SQLSTATE: 42S22, code: 207
+in SYSTEMPATH\Database\BaseConnection.php on line 908.
+ 1 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT "client"."id", "client"."nom_commercial", "ville"."nom_ville", "ville"."code_postal"
+FROM "bd_certificats"."dbo"."client"
+LEFT JOIN "bd_certificats"."dbo"."ville" ON "ville"."id" = "client"."id_ville"
+LEFT JOIN "bd_certificats"."dbo"."departement" ON "departement"."code_departement" = "ville"."code_departement"
+LEFT JOIN "bd_certificats"."dbo"."pays" ON "pays"."id" = "ville"."pays"
+WHERE "client"."nom_commercial" LIKE \'%Huger%\' ESCAPE \'!\'
+AND "pays"."id" = \'Tokelau\'
+AND "departement"."code_departement" = \'Hors France\'
+AND  "ville"."nom_ville" LIKE \'%aa%\' ESCAPE \'!\'')
+ 2 SYSTEMPATH\Database\SQLSRV\Builder.php(658): CodeIgniter\Database\BaseConnection->query('SELECT "client"."id", "client"."nom_commercial", "ville"."nom_ville", "ville"."code_postal"
+FROM "bd_certificats"."dbo"."client"
+LEFT JOIN "bd_certificats"."dbo"."ville" ON "ville"."id" = "client"."id_ville"
+LEFT JOIN "bd_certificats"."dbo"."departement" ON "departement"."code_departement" = "ville"."code_departement"
+LEFT JOIN "bd_certificats"."dbo"."pays" ON "pays"."id" = "ville"."pays"
+WHERE "client"."nom_commercial" LIKE :client.nom_commercial: ESCAPE \'!\'
+AND "pays"."id" = :pays.id:
+AND "departement"."code_departement" = :departement.code_departement:
+AND  "ville"."nom_ville" LIKE :ville.nom_ville: ESCAPE \'!\'', [...], false)
+ 3 APPPATH\Models\consultation\ConsultationModelClient.php(34): CodeIgniter\Database\SQLSRV\Builder->get()
+ 4 APPPATH\Controllers\consultation\ajax\AjaxConsultationController.php(18): App\Models\consultation\ConsultationModelClient->getClient('Huger', 'Tokelau', 'Hors France', 'aa')
+ 5 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\consultation\ajax\AjaxConsultationController->resultatRecherche()
+ 6 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\consultation\ajax\AjaxConsultationController))
+ 7 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-11-16 08:08:33 --> CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nom de colonne non valide : 'pays'. SQLSTATE: 42S22, code: 207
+[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nom de colonne non valide : 'id'. SQLSTATE: 42S22, code: 207
+[Method: POST, Route: resultatRechercheClient]
+in SYSTEMPATH\Database\BaseConnection.php on line 863.
+ 1 SYSTEMPATH\Database\SQLSRV\Builder.php(658): CodeIgniter\Database\BaseConnection->query('SELECT "client"."id", "client"."nom_commercial", "ville"."nom_ville", "ville"."code_postal"
+FROM "bd_certificats"."dbo"."client"
+LEFT JOIN "bd_certificats"."dbo"."ville" ON "ville"."id" = "client"."id_ville"
+LEFT JOIN "bd_certificats"."dbo"."departement" ON "departement"."code_departement" = "ville"."code_departement"
+LEFT JOIN "bd_certificats"."dbo"."pays" ON "pays"."id" = "ville"."pays"
+WHERE "client"."nom_commercial" LIKE :client.nom_commercial: ESCAPE \'!\'
+AND "pays"."id" = :pays.id:
+AND "departement"."code_departement" = :departement.code_departement:
+AND  "ville"."nom_ville" LIKE :ville.nom_ville: ESCAPE \'!\'', [...], false)
+ 2 APPPATH\Models\consultation\ConsultationModelClient.php(34): CodeIgniter\Database\SQLSRV\Builder->get()
+ 3 APPPATH\Controllers\consultation\ajax\AjaxConsultationController.php(18): App\Models\consultation\ConsultationModelClient->getClient('Huger', 'Tokelau', 'Hors France', 'aa')
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\consultation\ajax\AjaxConsultationController->resultatRecherche()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\consultation\ajax\AjaxConsultationController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-11-16 08:08:33 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nom de colonne non valide : 'pays'. SQLSTATE: 42S22, code: 207
+[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nom de colonne non valide : 'id'. SQLSTATE: 42S22, code: 207
+in SYSTEMPATH\Database\SQLSRV\Connection.php on line 533.
+ 1 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\SQLSRV\Connection->execute('SELECT "client"."id", "client"."nom_commercial", "ville"."nom_ville", "ville"."code_postal"
+FROM "bd_certificats"."dbo"."client"
+LEFT JOIN "bd_certificats"."dbo"."ville" ON "ville"."id" = "client"."id_ville"
+LEFT JOIN "bd_certificats"."dbo"."departement" ON "departement"."code_departement" = "ville"."code_departement"
+LEFT JOIN "bd_certificats"."dbo"."pays" ON "pays"."id" = "ville"."pays"
+WHERE "client"."nom_commercial" LIKE \'%Huger%\' ESCAPE \'!\'
+AND "pays"."id" = \'Tokelau\'
+AND "departement"."code_departement" = \'Hors France\'
+AND  "ville"."nom_ville" LIKE \'%aa%\' ESCAPE \'!\'')
+ 2 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT "client"."id", "client"."nom_commercial", "ville"."nom_ville", "ville"."code_postal"
+FROM "bd_certificats"."dbo"."client"
+LEFT JOIN "bd_certificats"."dbo"."ville" ON "ville"."id" = "client"."id_ville"
+LEFT JOIN "bd_certificats"."dbo"."departement" ON "departement"."code_departement" = "ville"."code_departement"
+LEFT JOIN "bd_certificats"."dbo"."pays" ON "pays"."id" = "ville"."pays"
+WHERE "client"."nom_commercial" LIKE \'%Huger%\' ESCAPE \'!\'
+AND "pays"."id" = \'Tokelau\'
+AND "departement"."code_departement" = \'Hors France\'
+AND  "ville"."nom_ville" LIKE \'%aa%\' ESCAPE \'!\'')
+ 3 SYSTEMPATH\Database\SQLSRV\Builder.php(658): CodeIgniter\Database\BaseConnection->query('SELECT "client"."id", "client"."nom_commercial", "ville"."nom_ville", "ville"."code_postal"
+FROM "bd_certificats"."dbo"."client"
+LEFT JOIN "bd_certificats"."dbo"."ville" ON "ville"."id" = "client"."id_ville"
+LEFT JOIN "bd_certificats"."dbo"."departement" ON "departement"."code_departement" = "ville"."code_departement"
+LEFT JOIN "bd_certificats"."dbo"."pays" ON "pays"."id" = "ville"."pays"
+WHERE "client"."nom_commercial" LIKE :client.nom_commercial: ESCAPE \'!\'
+AND "pays"."id" = :pays.id:
+AND "departement"."code_departement" = :departement.code_departement:
+AND  "ville"."nom_ville" LIKE :ville.nom_ville: ESCAPE \'!\'', [...], false)
+ 4 APPPATH\Models\consultation\ConsultationModelClient.php(34): CodeIgniter\Database\SQLSRV\Builder->get()
+ 5 APPPATH\Controllers\consultation\ajax\AjaxConsultationController.php(18): App\Models\consultation\ConsultationModelClient->getClient('Huger', 'Tokelau', 'Hors France', 'aa')
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\consultation\ajax\AjaxConsultationController->resultatRecherche()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\consultation\ajax\AjaxConsultationController))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-11-16 16:19:59 --> ErrorException: Undefined variable $LesPays
+[Method: GET, Route: prive]
+in APPPATH\Views\pages\consultation\v_recherche_client.php on line 17.
+ 1 APPPATH\Views\pages\consultation\v_recherche_client.php(17): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $LesPays', 'C:\\xampp\\htdocs\\Ecocert\\app\\Views\\pages\\consultation\\v_recherche_client.php', 17)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\Ecocert\\app\\Views\\pages\\consultation\\v_recherche_client.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/consultation/v_recherche_client', [], true)
+ 5 APPPATH\Controllers\AuthController.php(9): view('pages/consultation/v_recherche_client')
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\AuthController->index()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\AuthController))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-11-16 16:20:10 --> ErrorException: Undefined variable $LesPays
+[Method: GET, Route: prive]
+in APPPATH\Views\pages\consultation\v_recherche_client.php on line 17.
+ 1 APPPATH\Views\pages\consultation\v_recherche_client.php(17): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $LesPays', 'C:\\xampp\\htdocs\\Ecocert\\app\\Views\\pages\\consultation\\v_recherche_client.php', 17)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\Ecocert\\app\\Views\\pages\\consultation\\v_recherche_client.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/consultation/v_recherche_client', [], true)
+ 5 APPPATH\Controllers\AuthController.php(9): view('pages/consultation/v_recherche_client')
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\AuthController->index()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\AuthController))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-11-16 16:20:15 --> ErrorException: Undefined variable $LesPays
+[Method: GET, Route: prive]
+in APPPATH\Views\pages\consultation\v_recherche_client.php on line 17.
+ 1 APPPATH\Views\pages\consultation\v_recherche_client.php(17): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $LesPays', 'C:\\xampp\\htdocs\\Ecocert\\app\\Views\\pages\\consultation\\v_recherche_client.php', 17)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\Ecocert\\app\\Views\\pages\\consultation\\v_recherche_client.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/consultation/v_recherche_client', [], true)
+ 5 APPPATH\Controllers\AuthController.php(9): view('pages/consultation/v_recherche_client')
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\AuthController->index()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\AuthController))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
