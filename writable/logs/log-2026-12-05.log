@@ -1,0 +1,39 @@
+DEBUG - 2026-12-05 12:58:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-05 12:58:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-05 12:58:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-05 12:58:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-05 12:58:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-05 12:59:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-05 12:59:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-05 14:04:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-12-05 14:04:51 --> ErrorException: Undefined array key "libelle_categorie"
+[Method: GET, Route: ajoutProduit/33]
+in APPPATH\Views\pages\ajout\v_ajout_produits.php on line 18.
+ 1 APPPATH\Views\pages\ajout\v_ajout_produits.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "libelle_categorie"', 'C:\\xampp\\htdocs\\Ecocert\\app\\Views\\pages\\ajout\\v_ajout_produits.php', 18)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\Ecocert\\app\\Views\\pages\\ajout\\v_ajout_produits.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/ajout/v_ajout_produits', [], true)
+ 5 APPPATH\Controllers\ajout\AjoutProduitController.php(27): view('pages/ajout/v_ajout_produits', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\ajout\AjoutProduitController->ajoutProduits(33)
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ajout\AjoutProduitController))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-12-05 14:05:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-12-05 14:05:59 --> ErrorException: Undefined array key "libelle_categorie"
+[Method: GET, Route: ajoutProduit/33]
+in APPPATH\Views\pages\ajout\v_ajout_produits.php on line 18.
+ 1 APPPATH\Views\pages\ajout\v_ajout_produits.php(18): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "libelle_categorie"', 'C:\\xampp\\htdocs\\Ecocert\\app\\Views\\pages\\ajout\\v_ajout_produits.php', 18)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\Ecocert\\app\\Views\\pages\\ajout\\v_ajout_produits.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('pages/ajout/v_ajout_produits', [], true)
+ 5 APPPATH\Controllers\ajout\AjoutProduitController.php(27): view('pages/ajout/v_ajout_produits', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\ajout\AjoutProduitController->ajoutProduits(33)
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ajout\AjoutProduitController))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-12-05 14:08:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-05 14:58:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

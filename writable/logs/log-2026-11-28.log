@@ -1,0 +1,131 @@
+DEBUG - 2026-11-28 13:21:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-28 13:29:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-28 13:29:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-28 13:29:54 --> CodeIgniter\Exceptions\CriticalError: The required PHP extension "sqlsrv" is not loaded. Install and enable it to use "SQLSRV" driver.
+[Method: POST, Route: connexion]
+in SYSTEMPATH\Database\Database.php on line 186.
+ 1 SYSTEMPATH\Database\Database.php(59): CodeIgniter\Database\Database->checkDbExtension('SQLSRV')
+ 2 SYSTEMPATH\Database\Config.php(82): CodeIgniter\Database\Database->load([...], 'default')
+ 3 SYSTEMPATH\Model.php(152): CodeIgniter\Database\Config::connect('default')
+ 4 SYSTEMPATH\Config\Factories.php(236): CodeIgniter\Model->__construct(null)
+ 5 SYSTEMPATH\Config\Factories.php(170): CodeIgniter\Config\Factories::createInstance('models', 'App\\Models\\UtilisateurModel', [...])
+ 6 SYSTEMPATH\Common.php(851): CodeIgniter\Config\Factories::__callStatic('models', [...])
+ 7 APPPATH\Controllers\ConnexionController.php(17): model('App\\Models\\UtilisateurModel')
+ 8 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\ConnexionController->index()
+ 9 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ConnexionController))
+10 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-11-28 13:47:48 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]Fournisseur TCP : Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée.
+ SQLSTATE: 08001, code: 10061
+[Microsoft][ODBC Driver 17 for SQL Server]Délai d'attente de connexion expiré SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]Une erreur liée au réseau ou spécifique à l'instance s'est produite lors de l'établissement d'une connexion à SQL Server. Le serveur est introuvable ou n'est pas accessible. Vérifiez si le nom de l'instance est correct et si SQL Server est configuré pour autoriser les connexions distantes. Pour plus d'informations, consultez la documentation en ligne de SQL Server. SQLSTATE: 08001, code: 10061 in C:\xampp\htdocs\Ecocert\system\Database\SQLSRV\Connection.php:145
+Stack trace:
+#0 C:\xampp\htdocs\Ecocert\system\Database\BaseConnection.php(555): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\Ecocert\system\Database\BaseConnection.php(795): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\Ecocert\system\Database\SQLSRV\Builder.php(658): CodeIgniter\Database\BaseConnection->query('SELECT "nomUtil...', Array, false)
+#3 C:\xampp\htdocs\Ecocert\app\Models\UtilisateurModel.php(15): CodeIgniter\Database\SQLSRV\Builder->get()
+#4 C:\xampp\htdocs\Ecocert\app\Controllers\ConnexionController.php(18): App\Models\UtilisateurModel->getUtilisateur('hgangneux', 'Azerty12345@')
+#5 C:\xampp\htdocs\Ecocert\system\CodeIgniter.php(974): App\Controllers\ConnexionController->index()
+#6 C:\xampp\htdocs\Ecocert\system\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ConnexionController))
+#7 C:\xampp\htdocs\Ecocert\system\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\xampp\htdocs\Ecocert\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#9 C:\xampp\htdocs\Ecocert\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#10 C:\xampp\htdocs\Ecocert\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#11 {main}
+CRITICAL - 2026-11-28 13:47:48 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [SQLSRV]: [Microsoft][ODBC Driver 17 for SQL Server]Fournisseur TCP : Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée.
+ SQLSTATE: 08001, code: 10061
+[Microsoft][ODBC Driver 17 for SQL Server]Délai d'attente de connexion expiré SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]Une erreur liée au réseau ou spécifique à l'instance s'est produite lors de l'établissement d'une connexion à SQL Server. Le serveur est introuvable ou n'est pas accessible. Vérifiez si le nom de l'instance est correct et si SQL Server est configuré pour autoriser les connexions distantes. Pour plus d'informations, consultez la documentation en ligne de SQL Server. SQLSTATE: 08001, code: 10061
+[Method: POST, Route: connexion]
+in SYSTEMPATH\Database\BaseConnection.php on line 606.
+ 1 SYSTEMPATH\Database\BaseConnection.php(795): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\SQLSRV\Builder.php(658): CodeIgniter\Database\BaseConnection->query('SELECT "nomUtilisateur", "prenomUtilisateur"
+FROM "bd_certificats"."dbo"."utilisateur"
+WHERE "login" = :login:
+AND "mdp" = :mdp:', [...], false)
+ 3 APPPATH\Models\UtilisateurModel.php(15): CodeIgniter\Database\SQLSRV\Builder->get()
+ 4 APPPATH\Controllers\ConnexionController.php(18): App\Models\UtilisateurModel->getUtilisateur('hgangneux', 'Azerty12345@')
+ 5 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\ConnexionController->index()
+ 6 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ConnexionController))
+ 7 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-11-28 13:47:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-28 13:47:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-11-28 13:48:18 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server]Fournisseur TCP : Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée.
+ SQLSTATE: 08001, code: 10061
+[Microsoft][ODBC Driver 17 for SQL Server]Délai d'attente de connexion expiré SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]Une erreur liée au réseau ou spécifique à l'instance s'est produite lors de l'établissement d'une connexion à SQL Server. Le serveur est introuvable ou n'est pas accessible. Vérifiez si le nom de l'instance est correct et si SQL Server est configuré pour autoriser les connexions distantes. Pour plus d'informations, consultez la documentation en ligne de SQL Server. SQLSTATE: 08001, code: 10061 in C:\xampp\htdocs\Ecocert\system\Database\SQLSRV\Connection.php:145
+Stack trace:
+#0 C:\xampp\htdocs\Ecocert\system\Database\BaseConnection.php(555): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\Ecocert\system\Database\BaseConnection.php(795): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\Ecocert\system\Database\SQLSRV\Builder.php(658): CodeIgniter\Database\BaseConnection->query('SELECT "nomUtil...', Array, false)
+#3 C:\xampp\htdocs\Ecocert\app\Models\UtilisateurModel.php(15): CodeIgniter\Database\SQLSRV\Builder->get()
+#4 C:\xampp\htdocs\Ecocert\app\Controllers\ConnexionController.php(18): App\Models\UtilisateurModel->getUtilisateur('hgangneux', 'Azerty12345@')
+#5 C:\xampp\htdocs\Ecocert\system\CodeIgniter.php(974): App\Controllers\ConnexionController->index()
+#6 C:\xampp\htdocs\Ecocert\system\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ConnexionController))
+#7 C:\xampp\htdocs\Ecocert\system\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\xampp\htdocs\Ecocert\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#9 C:\xampp\htdocs\Ecocert\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#10 C:\xampp\htdocs\Ecocert\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#11 {main}
+CRITICAL - 2026-11-28 13:48:18 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [SQLSRV]: [Microsoft][ODBC Driver 17 for SQL Server]Fournisseur TCP : Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée.
+ SQLSTATE: 08001, code: 10061
+[Microsoft][ODBC Driver 17 for SQL Server]Délai d'attente de connexion expiré SQLSTATE: HYT00, code: 0
+[Microsoft][ODBC Driver 17 for SQL Server]Une erreur liée au réseau ou spécifique à l'instance s'est produite lors de l'établissement d'une connexion à SQL Server. Le serveur est introuvable ou n'est pas accessible. Vérifiez si le nom de l'instance est correct et si SQL Server est configuré pour autoriser les connexions distantes. Pour plus d'informations, consultez la documentation en ligne de SQL Server. SQLSTATE: 08001, code: 10061
+[Method: POST, Route: connexion]
+in SYSTEMPATH\Database\BaseConnection.php on line 606.
+ 1 SYSTEMPATH\Database\BaseConnection.php(795): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\SQLSRV\Builder.php(658): CodeIgniter\Database\BaseConnection->query('SELECT "nomUtilisateur", "prenomUtilisateur"
+FROM "bd_certificats"."dbo"."utilisateur"
+WHERE "login" = :login:
+AND "mdp" = :mdp:', [...], false)
+ 3 APPPATH\Models\UtilisateurModel.php(15): CodeIgniter\Database\SQLSRV\Builder->get()
+ 4 APPPATH\Controllers\ConnexionController.php(18): App\Models\UtilisateurModel->getUtilisateur('hgangneux', 'Azerty12345@')
+ 5 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\ConnexionController->index()
+ 6 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ConnexionController))
+ 7 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-11-28 13:57:05 --> Error connecting to the database: CodeIgniter\Database\Exceptions\DatabaseException: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Échec de l'ouverture de session de l'utilisateur 'admin'. SQLSTATE: 28000, code: 18456 in C:\xampp\htdocs\Ecocert\system\Database\SQLSRV\Connection.php:145
+Stack trace:
+#0 C:\xampp\htdocs\Ecocert\system\Database\BaseConnection.php(555): CodeIgniter\Database\SQLSRV\Connection->connect(false)
+#1 C:\xampp\htdocs\Ecocert\system\Database\BaseConnection.php(795): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\xampp\htdocs\Ecocert\system\Database\SQLSRV\Builder.php(658): CodeIgniter\Database\BaseConnection->query('SELECT "nomUtil...', Array, false)
+#3 C:\xampp\htdocs\Ecocert\app\Models\UtilisateurModel.php(15): CodeIgniter\Database\SQLSRV\Builder->get()
+#4 C:\xampp\htdocs\Ecocert\app\Controllers\ConnexionController.php(18): App\Models\UtilisateurModel->getUtilisateur('hgangneux', 'Azerty12345@')
+#5 C:\xampp\htdocs\Ecocert\system\CodeIgniter.php(974): App\Controllers\ConnexionController->index()
+#6 C:\xampp\htdocs\Ecocert\system\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ConnexionController))
+#7 C:\xampp\htdocs\Ecocert\system\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\xampp\htdocs\Ecocert\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#9 C:\xampp\htdocs\Ecocert\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#10 C:\xampp\htdocs\Ecocert\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#11 {main}
+CRITICAL - 2026-11-28 13:57:05 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [SQLSRV]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Échec de l'ouverture de session de l'utilisateur 'admin'. SQLSTATE: 28000, code: 18456
+[Method: POST, Route: connexion]
+in SYSTEMPATH\Database\BaseConnection.php on line 606.
+ 1 SYSTEMPATH\Database\BaseConnection.php(795): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\SQLSRV\Builder.php(658): CodeIgniter\Database\BaseConnection->query('SELECT "nomUtilisateur", "prenomUtilisateur"
+FROM "bd_certificats"."dbo"."utilisateur"
+WHERE "login" = :login:
+AND "mdp" = :mdp:', [...], false)
+ 3 APPPATH\Models\UtilisateurModel.php(15): CodeIgniter\Database\SQLSRV\Builder->get()
+ 4 APPPATH\Controllers\ConnexionController.php(18): App\Models\UtilisateurModel->getUtilisateur('hgangneux', 'Azerty12345@')
+ 5 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\ConnexionController->index()
+ 6 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ConnexionController))
+ 7 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-11-28 14:16:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-28 14:28:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-28 14:28:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-28 14:28:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-28 14:34:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
